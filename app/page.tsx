@@ -1,9 +1,13 @@
 "use client"
 
+import { useState } from "react"
 import { PhoneFrame } from "@/components/hemi/phone-frame"
 import { AppShell } from "@/components/hemi/app-shell"
+import { AuthFlow } from "@/components/hemi/auth-flow"
 
 export default function Page() {
+  const [authenticated, setAuthenticated] = useState(false)
+
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-8">
       {/* Ambient brand watermark for desktop */}
@@ -42,7 +46,11 @@ export default function Page() {
 
         {/* The app */}
         <PhoneFrame>
-          <AppShell onLogout={() => {}} />
+          {authenticated ? (
+            <AppShell onLogout={() => setAuthenticated(false)} />
+          ) : (
+            <AuthFlow onComplete={() => setAuthenticated(true)} />
+          )}
         </PhoneFrame>
       </div>
     </main>
