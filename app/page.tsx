@@ -1,16 +1,9 @@
 "use client"
 
-import { useState } from "react"
 import { PhoneFrame } from "@/components/hemi/phone-frame"
-import { BottomNav, type TabId } from "@/components/hemi/bottom-nav"
-import { HomeTab } from "@/components/hemi/home-tab"
-import { BookingsTab } from "@/components/hemi/bookings-tab"
-import { MembershipTab } from "@/components/hemi/membership-tab"
-import { ProfileTab } from "@/components/hemi/profile-tab"
+import { AppShell } from "@/components/hemi/app-shell"
 
 export default function Page() {
-  const [tab, setTab] = useState<TabId>("home")
-
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-8">
       {/* Ambient brand watermark for desktop */}
@@ -49,13 +42,7 @@ export default function Page() {
 
         {/* The app */}
         <PhoneFrame>
-          <div className="no-scrollbar h-full overflow-y-auto pb-24">
-            {tab === "home" && <HomeTab />}
-            {tab === "bookings" && <BookingsTab />}
-            {tab === "membership" && <MembershipTab />}
-            {tab === "profile" && <ProfileTab />}
-          </div>
-          <BottomNav active={tab} onChange={setTab} />
+          <AppShell onLogout={() => {}} />
         </PhoneFrame>
       </div>
     </main>
