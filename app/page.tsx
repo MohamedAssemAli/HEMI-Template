@@ -2,14 +2,11 @@
 
 import { useState } from "react"
 import { PhoneFrame } from "@/components/hemi/phone-frame"
-import { BottomNav, type TabId } from "@/components/hemi/bottom-nav"
-import { HomeTab } from "@/components/hemi/home-tab"
-import { BookingsTab } from "@/components/hemi/bookings-tab"
-import { MembershipTab } from "@/components/hemi/membership-tab"
-import { ProfileTab } from "@/components/hemi/profile-tab"
+import { AppShell } from "@/components/hemi/app-shell"
+import { AuthFlow } from "@/components/hemi/auth-flow"
 
 export default function Page() {
-  const [tab, setTab] = useState<TabId>("home")
+  const [authenticated, setAuthenticated] = useState(false)
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-8">
@@ -49,13 +46,11 @@ export default function Page() {
 
         {/* The app */}
         <PhoneFrame>
-          <div className="no-scrollbar h-full overflow-y-auto pb-24">
-            {tab === "home" && <HomeTab />}
-            {tab === "bookings" && <BookingsTab />}
-            {tab === "membership" && <MembershipTab />}
-            {tab === "profile" && <ProfileTab />}
-          </div>
-          <BottomNav active={tab} onChange={setTab} />
+          {authenticated ? (
+            <AppShell onLogout={() => setAuthenticated(false)} />
+          ) : (
+            <AuthFlow onComplete={() => setAuthenticated(true)} />
+          )}
         </PhoneFrame>
       </div>
     </main>
